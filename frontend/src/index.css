@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #05080f;
+  --color-panel: #0b1220;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(14, 116, 144, 0.16), transparent 60%),
+    radial-gradient(900px 480px at -10% 110%, rgba(6, 78, 59, 0.12), transparent 60%),
+    #05080f;
+  color: #e2e8f0;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+.panel {
+  background: rgba(11, 18, 32, 0.72);
+  border: 1px solid rgba(51, 65, 85, 0.55);
+  border-radius: 0.9rem;
+  backdrop-filter: blur(6px);
+}
+
+.panel-hover:hover { border-color: rgba(34, 211, 238, 0.45); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.live-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+@keyframes ping-soft {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.ping-ring { animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; transform-origin: center; transform-box: fill-box; }
